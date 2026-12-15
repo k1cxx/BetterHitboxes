@@ -17,7 +17,7 @@ Made by k1xc_1.
 
 ## Install
 
-It's a Roblox Package — grab it from the Toolbox or drag it into your place from your package library.
+Grab the latest `.rbxm` from the [Releases](../../releases) page, then drag it into Studio — either straight into the Explorer (e.g. under `ReplicatedStorage` or `Workspace`), or via **File > Import** if your version of Studio doesn't support drag-and-drop for model files.
 
 ## Structure
 
