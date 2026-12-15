@@ -1,6 +1,6 @@
 # BetterHitboxes
 
-Hitbox detection for Roblox combat games. Handles the annoying part — figuring out if an attack actually connected, accounting for lag — so you're not reinventing that every time you build a fighting game.
+Hitbox detection for Roblox combat games. Handles the annoying part, figuring out if an attack actually connected, accounting for lag, so you're not reinventing that every time you build a fighting game.
 
 Made by k1xc_1.
 
@@ -17,17 +17,17 @@ Made by k1xc_1.
 
 ## Install
 
-Grab the latest `.rbxm` from the [Releases](../../releases) page, then drag it into Studio — either straight into the Explorer (e.g. under `ReplicatedStorage` or `Workspace`), or via **File > Import** if your version of Studio doesn't support drag-and-drop for model files.
+Grab the latest `.rbxm` from the [Releases](../../releases) page, then drag it into Studio, either straight into the Explorer (e.g. under `ReplicatedStorage` or `Workspace`), or via File > Import if your version of Studio doesn't support drag-and-drop for model files.
 
 ## Structure
 
 ```
 BetterHitboxes
 ├── Config
-├── Core/        -- geometry math, pose history, signals, actor tracking
-├── Shapes/       -- Box, Sphere, Capsule, Cone + a registry
-├── Sessions/     -- the actual hit-detection loop
-└── Debug/        -- visualizer
+├── Core/        geometry math, pose history, signals, actor tracking
+├── Shapes/       Box, Sphere, Capsule, Cone, plus a registry
+├── Sessions/     the actual hit-detection loop
+└── Debug/        visualizer
 ```
 
 ## Example
@@ -48,29 +48,29 @@ local move = {
 Hitbox.Cast(character, move, workspace:GetServerTimeNow(),
 	function(target, sourcePose, targetPose, blocking, falloffScale)
 		print(target.Name, "took", 10 * falloffScale)
-		return false -- true = stop here, don't hit anything else this swing
+		return false -- true stops here, don't hit anything else this swing
 	end,
 	function()
-		return false -- true = cancel the whole swing early
+		return false -- true cancels the whole swing early
 	end
 )
 ```
 
 ## API
 
-`Hitbox.Start(remote?)` — call once. Pass a RemoteEvent if you want server debug boxes replicated to clients, otherwise leave it out.
+`Hitbox.Start(remote?)` call once. Pass a RemoteEvent if you want server debug boxes replicated to clients, otherwise leave it out.
 
-`Hitbox.Cast(character, move, stamp, onHit, cancelled)` — fires a hitbox. `onHit` gets called per target hit, return true to stop early. `cancelled` gets checked every tick so you can abort mid-swing.
+`Hitbox.Cast(character, move, stamp, onHit, cancelled)` fires a hitbox. `onHit` gets called per target hit, return true to stop early. `cancelled` gets checked every tick so you can abort mid-swing.
 
-`Hitbox.Pose(actor, stamp, useHints)` — get an actor's interpolated pose at a point in time.
+`Hitbox.Pose(actor, stamp, useHints)` get an actor's interpolated pose at a point in time.
 
-`Hitbox.AcceptPose(player, stamp, pose, velocity)` — feed in a client-reported position hint (validated before it's used).
+`Hitbox.AcceptPose(player, stamp, pose, velocity)` feed in a client-reported position hint (validated before it's used).
 
-`Hitbox.GetActor(character)` — grab the internal actor record if you need it.
+`Hitbox.GetActor(character)` grab the internal actor record if you need it.
 
-`Hitbox.Draw(...)` / `Hitbox.Preview(...)` — debug drawing.
+`Hitbox.Draw(...)` / `Hitbox.Preview(...)` debug drawing.
 
-`Hitbox.OnHit` / `Hitbox.OnCast` — signals, connect like normal:
+`Hitbox.OnHit` / `Hitbox.OnCast` signals, connect like normal:
 
 ```lua
 Hitbox.OnHit:Connect(function(target, sourcePose, targetPose, blocking, falloffScale, attacker)
@@ -80,21 +80,21 @@ end)
 
 ## Move table
 
-| Field | Shape | What |
-|---|---|---|
-| Shape | all | "Box" / "Sphere" / "Capsule" / "Cone", defaults to Box |
-| Windup, Active | all | seconds |
-| Offset | all | depends on shape, check the shape's module |
-| Size | Box | Vector3 |
-| Radius | Sphere, Capsule | |
-| Length | Capsule | |
-| Range, Angle | Cone | Angle is the full arc in degrees |
-| HitRagdolls | all | default false |
-| CheckWalls | all | default comes from Config |
-| MaxTargets | all | leave unset to pierce through everything |
-| FriendlyFire | all | default false |
-| Filter | all | function(attackerActor, targetActor) -> bool |
-| Falloff | all | {Inner, Outer, MinScale} |
+| Field          | Shape           | What                                                   |
+| -------------- | --------------- | ------------------------------------------------------ |
+| Shape          | all             | "Box" / "Sphere" / "Capsule" / "Cone", defaults to Box |
+| Windup, Active | all             | seconds                                                |
+| Offset         | all             | depends on shape, check the shape's module             |
+| Size           | Box             | Vector3                                                |
+| Radius         | Sphere, Capsule |                                                        |
+| Length         | Capsule         |                                                        |
+| Range, Angle   | Cone            | Angle is the full arc in degrees                       |
+| HitRagdolls    | all             | default false                                          |
+| CheckWalls     | all             | default comes from Config                              |
+| MaxTargets     | all             | leave unset to pierce through everything               |
+| FriendlyFire   | all             | default false                                          |
+| Filter         | all             | function(attackerActor, targetActor) returns a bool     |
+| Falloff        | all             | {Inner, Outer, MinScale}                               |
 
 ## Config
 
